@@ -181,7 +181,7 @@ export async function upsertComment(
   pullNumber: number,
   body: string
 ): Promise<void> {
-  const fullBody = `${COMMENT_MARKER}\n${body}`;
+  const fullBody = body;
 
   const existingComment = await findExistingComment(octokit, owner, repo, pullNumber);
 

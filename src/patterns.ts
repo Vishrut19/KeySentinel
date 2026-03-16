@@ -35,8 +35,8 @@ export const SECRET_PATTERNS: SecretPattern[] = [
   },
   {
     name: 'AWS Secret Access Key',
-    // AWS secret keys are 40 chars base64, but must have some variety (not all same char)
-    pattern: /\b([A-Za-z0-9/+=]{40})\b/g,
+    // Require a context keyword before the 40-char base64 value to avoid massive false positives
+    pattern: /(?:aws_secret(?:_access_key)?|secret_access_key|AWS_SECRET)\s*[:=]\s*['"]?([A-Za-z0-9/+=]{40})['"]?/gi,
     severity: 'high',
     group: 'aws',
     remediation: 'Rotate the AWS secret key in IAM Console immediately. Use `aws configure` to set the new key locally and store it via GitHub Secrets or AWS Secrets Manager — never in code.',
@@ -265,7 +265,8 @@ export const SECRET_PATTERNS: SecretPattern[] = [
   // Heroku
   {
     name: 'Heroku API Key',
-    pattern: /\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b/g,
+    // Require a context keyword to avoid matching every UUID in the codebase
+    pattern: /(?:heroku(?:_api_key)?|HEROKU_API_KEY)\s*[:=]\s*['"]?([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})['"]?/gi,
     severity: 'medium',
     group: 'heroku',
     remediation: 'Regenerate the API key at https://dashboard.heroku.com/account → API Key → Regenerate. Update all deployments using this key.',

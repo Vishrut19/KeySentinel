@@ -224,10 +224,14 @@ export function buildConfig(
   }
 
   if (inputIgnore) {
-    config.ignore = [...DEFAULT_IGNORE, ...parseIgnoreGlobs(inputIgnore)];
+    // Merge action-input ignore patterns with already-collected ones (YAML + defaults)
+    const inputGlobs = parseIgnoreGlobs(inputIgnore);
+    config.ignore = [...new Set([...config.ignore, ...inputGlobs])];
   }
   if (inputAllowlist) {
-    config.allowlist = parseAllowlistPatterns(inputAllowlist, log);
+    // Merge action-input allowlist with already-collected YAML patterns
+    const inputPatterns = parseAllowlistPatterns(inputAllowlist, log);
+    config.allowlist = [...config.allowlist, ...inputPatterns];
   }
 
   return config;

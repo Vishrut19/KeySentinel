@@ -186,7 +186,7 @@ export function generateReport(findings: Finding[], filesScanned: number): strin
 
   // Status indicator
   const statusIcon = highCount > 0 ? ':x:' : ':warning:';
-  const statusText = highCount > 0 ? 'Potential secrets detected' : 'Potential secrets detected';
+  const statusText = highCount > 0 ? 'Critical secrets detected — action required' : 'Potential secrets detected';
 
   // Build summary line
   const parts: string[] = [];

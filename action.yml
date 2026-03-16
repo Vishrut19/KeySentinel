@@ -13,11 +13,11 @@ inputs:
   fail_on:
     description: 'Fail the workflow if secrets found at this severity or higher (high|medium|low|off)'
     required: false
-    default: 'high'
+    default: 'low'
   post_no_findings:
     description: 'Post a comment even when no secrets are found'
     required: false
-    default: 'false'
+    default: 'true'
   ignore:
     description: 'Comma-separated file glob patterns to ignore'
     required: false
